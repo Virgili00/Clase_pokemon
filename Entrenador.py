@@ -3,6 +3,7 @@ class Entrenador:
     def __init__(self,nombre,pokemons:list = []):
         self.nombre = nombre
         self.pokemons = pokemons
+        
     
     def capturar_pokemon(self,pokemon:Pokemon):
         self.pokemons.append(pokemon)

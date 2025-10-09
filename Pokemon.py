@@ -7,13 +7,13 @@ class Pokemon(ABC):
 
     def __init__(self,nombre,nivel,ataque_base,vida,defensa_base,probabilidad_critico):
         Pokemon.id_contador += 1
-
+        self.vida_Base = vida * nivel
         self.id=Pokemon.id_contador
         self.nombre = nombre
         self.nivel = nivel
-        self.ataque_base = ataque_base
-        self.__vida = vida
-        self.defensa_base = defensa_base
+        self.ataque_base = ataque_base*nivel
+        self.__vida = vida*nivel
+        self.defensa_base = defensa_base*nivel
         self.probabilidad_critico = probabilidad_critico
 
     @abstractmethod
@@ -22,6 +22,9 @@ class Pokemon(ABC):
     @abstractmethod
     def defender(self):
         pass
+
+    def estaVivo(self):
+        return self.__vida > 0
 
     def recibirDanio(self,danio):
         danio_final = danio-self.defensa_base
@@ -35,6 +38,15 @@ class Pokemon(ABC):
 
     def getVida(self):
         return self.__vida
+    
+    def stats(self):
+        print(f"vida {self.__vida}")
+        print(f"defensa: {self.defensa_base}")
+        print(f"Ataque: {self.ataque_base}")
+
+    def maxearStats(self):
+        self.__vida = 100
+        self.nivel += 1
 
 
 
@@ -47,12 +59,12 @@ class TipoFuego(Pokemon):
     def atacar(self,pokemon:Pokemon):
         critico = randint(1,100)
         if critico < self.probabilidad_critico:
-            print(f"{self.nombre}: ha lanzado un ataque critico de {self.ataque_base*1.5}")
+            print(f"{self.nombre}: ha lanzado un ataque critico lanzallamas de {self.ataque_base*1.5}")
             
             pokemon.recibirDanio(self.ataque_base * 1.5)
             
         else:
-            print(f"{self.nombre}: ha lanzado un ataque basico de {self.ataque_base}")
+            print(f"{self.nombre}: ha lanzado un ataque basico ascuas de {self.ataque_base}")
             pokemon.recibirDanio(self.ataque_base)
             
     def defender(self):
@@ -68,12 +80,12 @@ class TipoPlanta(Pokemon):
     def atacar(self,pokemon:Pokemon):
         critico = randint(1,100)
         if critico < self.probabilidad_critico:
-            print(f"{self.nombre}: ha lanzado un ataque critico de {self.ataque_base*1.5}")
+            print(f"{self.nombre}: ha lanzado un ataque critico latigo de  {self.ataque_base*1.5}")
             
             pokemon.recibirDanio(self.ataque_base * 1.5)
             
         else:
-            print(f"{self.nombre}: ha lanzado un ataque basico de {self.ataque_base}")
+            print(f"{self.nombre}: ha lanzado un ataque basico planta feroz de {self.ataque_base}")
             pokemon.recibirDanio(self.ataque_base)
             
     def defender(self):
@@ -89,12 +101,12 @@ class TipoAgua(Pokemon):
     def atacar(self,pokemon:Pokemon):
         critico = randint(1,100)
         if critico < self.probabilidad_critico:
-            print(f"{self.nombre}: ha lanzado un ataque critico de {self.ataque_base*1.5}")
+            print(f"{self.nombre}: ha lanzado un ataque critico hidrochorro de {self.ataque_base*1.5}")
             
             pokemon.recibirDanio(self.ataque_base * 1.5)
             
         else:
-            print(f"{self.nombre}: ha lanzado un ataque basico de {self.ataque_base}")
+            print(f"{self.nombre}: ha lanzado un ataque basico salpicadura de {self.ataque_base}")
             pokemon.recibirDanio(self.ataque_base)
             
     def defender(self):
@@ -114,7 +126,7 @@ class TipoOtro(Pokemon):
             pokemon.recibirDanio(self.ataque_base * 1.5)
             
         else:
-            print(f"{self.nombre}: ha lanzado un ataque basico de {self.ataque_base}")
+            print(f"{self.nombre}: ha lanzado un ataque basico mordisco de {self.ataque_base}")
             pokemon.recibirDanio(self.ataque_base)
             
     def defender(self):
