@@ -10,10 +10,17 @@ class Batalla:
     
     #True = Entrenador
     #False = pokemon_salvaje
+    def definirTurno(self,pokemon:Pokemon):
+        if pokemon.velocidad >= self.pokemon_salvaje.velocidad:
+            self.turno = True
+        else:
+            self.turno = False
+        
 
     def iniciar_batalla(self):
         print(f"te encontraste un {self.pokemon_salvaje.nombre} salvaje")
         pokemonEntrenador=self.entrenador.elegir_pokemon()
+
 
         self.mostrarStatsBatalla(pokemonEntrenador)
 
