@@ -2,7 +2,7 @@
 
 En esta actividad vas a aplicar los conceptos de Programación Orientada a Objetos (POO) y el uso de APIs para crear un mini videojuego de Pokémon por consola.
 
-Requisitos:
+Requisitos:bhj
 
 Obtención de datos desde la PokéAPI
 

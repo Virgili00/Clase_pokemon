@@ -3,7 +3,7 @@ import time
 from random import randint
 
 class Pokemon(ABC):
-    id_contador = 0
+    id_contador = 1
 
     def __init__(self,nombre,nivel,ataque_base,vida,defensa_base,probabilidad_critico):
         Pokemon.id_contador += 1
